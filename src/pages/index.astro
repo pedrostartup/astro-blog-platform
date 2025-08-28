@@ -1,0 +1,170 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import BlogCard from '../components/BlogCard.astro';
+
+// Mock data for demonstration - replace with actual data from Pocketbase
+const recentPosts = [
+  {
+    id: '1',
+    title: 'Getting Started with Astro: A Modern Web Framework',
+    slug: 'getting-started-with-astro',
+    excerpt: 'Learn how to build fast, modern websites with Astro. This comprehensive guide covers everything from installation to deployment.',
+    featured_image: '/images/astro-hero.svg',
+    featured_image_alt: 'Astro framework logo and code',
+    published_at: '2024-01-15T10:00:00Z',
+    reading_time: 8,
+    category: {
+      name: 'Web Development',
+      slug: 'web-development',
+      color: '#a855f7'
+    },
+    tags: [
+      { name: 'Astro', slug: 'astro' },
+      { name: 'JavaScript', slug: 'javascript' },
+      { name: 'Web Development', slug: 'web-development' }
+    ]
+  },
+  {
+    id: '2',
+    title: 'The Future of Static Site Generation',
+    slug: 'future-of-static-site-generation',
+    excerpt: 'Explore the latest trends in static site generation and how they are shaping the future of web development.',
+    featured_image: '/images/static-sites.svg',
+    featured_image_alt: 'Static site generation concept',
+    published_at: '2024-01-10T14:30:00Z',
+    reading_time: 12,
+    category: {
+      name: 'Technology',
+      slug: 'technology',
+      color: '#10b981'
+    },
+    tags: [
+      { name: 'Static Sites', slug: 'static-sites' },
+      { name: 'Performance', slug: 'performance' },
+      { name: 'Web Development', slug: 'web-development' }
+    ]
+  },
+  {
+    id: '3',
+    title: 'Building a Dark Theme with Tailwind CSS',
+    slug: 'building-dark-theme-tailwind-css',
+    excerpt: 'Create beautiful dark themes using Tailwind CSS. Learn best practices for color schemes and accessibility.',
+    featured_image: '/images/dark-theme.svg',
+    featured_image_alt: 'Dark theme interface design',
+    published_at: '2024-01-05T09:15:00Z',
+    reading_time: 6,
+    category: {
+      name: 'Design',
+      slug: 'design',
+      color: '#f59e0b'
+    },
+    tags: [
+      { name: 'Tailwind CSS', slug: 'tailwind-css' },
+      { name: 'Design', slug: 'design' },
+      { name: 'CSS', slug: 'css' }
+    ]
+  }
+];
+---
+
+<Layout title="Your Blog Name">
+  <Header />
+  
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-dark-900 via-dark-800 to-dark-900 py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="text-4xl md:text-6xl font-bold text-white mb-6">
+        Welcome to <span class="text-primary-400">Your Blog</span>
+      </h1>
+      <p class="text-xl text-dark-300 mb-8 max-w-3xl mx-auto">
+        A modern, SEO-optimized blog platform built with Astro. Discover insights about web development, 
+        technology, and design through our carefully curated content.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a
+          href="/blog"
+          class="px-8 py-4 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-lg transition-colors duration-200"
+        >
+          Read Blog
+        </a>
+        <a
+          href="/categories"
+          class="px-8 py-4 bg-dark-800 hover:bg-dark-700 text-white font-semibold rounded-lg border border-dark-700 transition-colors duration-200"
+        >
+          Browse Categories
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Posts Section -->
+  <section class="py-16 bg-dark-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-white mb-4">Recent Posts</h2>
+        <p class="text-dark-300 max-w-2xl mx-auto">
+          Explore our latest articles on web development, technology, and design. 
+          Stay updated with the latest trends and best practices.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {recentPosts.map(post => (
+          <BlogCard post={post} />
+        ))}
+      </div>
+
+      <div class="text-center mt-12">
+        <a
+          href="/blog"
+          class="inline-flex items-center px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-lg transition-colors duration-200"
+        >
+          View All Posts
+          <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section class="py-16 bg-dark-900 border-t border-dark-800">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl font-bold text-white mb-4">Stay Updated</h2>
+      <p class="text-dark-300 mb-8 max-w-2xl mx-auto">
+        Subscribe to our newsletter and never miss our latest posts. 
+        Get insights delivered directly to your inbox.
+      </p>
+      
+      <!-- ConvertKit Newsletter Form -->
+      <form 
+        action="https://app.convertkit.com/forms/YOUR_CONVERTKIT_FORM_ID/subscriptions"
+        method="post"
+        class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
+        data-sv-form="YOUR_CONVERTKIT_FORM_ID"
+        data-uid=""
+        data-format="inline"
+        data-version="5"
+      >
+        <input
+          type="email"
+          name="email_address"
+          placeholder="Enter your email"
+          required
+          class="flex-1 px-4 py-3 bg-dark-800 border border-dark-700 rounded-lg text-white placeholder-dark-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+        />
+        <button
+          type="submit"
+          class="px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-dark-900"
+        >
+          Subscribe
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>

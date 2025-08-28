@@ -1,0 +1,65 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+// Mock data for demonstration - replace with actual data from Pocketbase
+const tags = [
+  { name: 'Astro', slug: 'astro', usage_count: 1 },
+  { name: 'JavaScript', slug: 'javascript', usage_count: 1 },
+  { name: 'Web Development', slug: 'web-development', usage_count: 4 },
+  { name: 'Static Sites', slug: 'static-sites', usage_count: 1 },
+  { name: 'Performance', slug: 'performance', usage_count: 2 },
+  { name: 'Tailwind CSS', slug: 'tailwind-css', usage_count: 1 },
+  { name: 'Design', slug: 'design', usage_count: 2 },
+  { name: 'CSS', slug: 'css', usage_count: 2 },
+  { name: 'SEO', slug: 'seo', usage_count: 1 },
+  { name: 'Marketing', slug: 'marketing', usage_count: 1 },
+  { name: 'Optimization', slug: 'optimization', usage_count: 1 },
+  { name: 'Responsive Design', slug: 'responsive-design', usage_count: 1 }
+];
+
+// Sort tags by usage count (descending)
+const sortedTags = tags.sort((a, b) => b.usage_count - a.usage_count);
+---
+
+<Layout 
+  title="Tags" 
+  description="Browse our blog posts by tags. Find content tagged with specific topics and technologies."
+>
+  <Header />
+  
+  <!-- Page Header -->
+  <section class="bg-dark-900 border-b border-dark-800 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h1 class="text-4xl font-bold text-white mb-4">Tags</h1>
+        <p class="text-xl text-dark-300 max-w-2xl mx-auto">
+          Browse our content by specific topics and technologies. Click on any tag to see related posts.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tags Cloud -->
+  <section class="py-16 bg-dark-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap gap-4 justify-center">
+        {sortedTags.map(tag => (
+          <a
+            href={`/tag/${tag.slug}`}
+            class="inline-flex items-center px-4 py-2 bg-dark-800 hover:bg-dark-700 border border-dark-700 hover:border-primary-500/50 rounded-lg text-white transition-all duration-200 group"
+          >
+            <span class="text-primary-400 group-hover:text-primary-300">#</span>
+            <span class="ml-1">{tag.name}</span>
+            <span class="ml-2 px-2 py-1 bg-dark-700 rounded-full text-xs text-dark-300">
+              {tag.usage_count}
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>

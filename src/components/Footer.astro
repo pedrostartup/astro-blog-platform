@@ -1,0 +1,88 @@
+---
+// ConvertKit form ID - replace with your actual form ID
+const convertKitFormId = "YOUR_CONVERTKIT_FORM_ID";
+---
+
+<footer class="bg-dark-900 border-t border-dark-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Newsletter Subscription -->
+      <div class="md:col-span-2">
+        <h3 class="text-xl font-bold text-white mb-4">Subscribe to our Newsletter</h3>
+        <p class="text-dark-300 mb-6 max-w-md">
+          Get the latest posts and updates delivered to your inbox. No spam, unsubscribe at any time.
+        </p>
+        
+        <!-- ConvertKit Newsletter Form -->
+        <form 
+          action={`https://app.convertkit.com/forms/${convertKitFormId}/subscriptions`}
+          method="post"
+          class="flex flex-col sm:flex-row gap-3 max-w-md"
+          data-sv-form={convertKitFormId}
+          data-uid=""
+          data-format="inline"
+          data-version="5"
+        >
+          <input
+            type="email"
+            name="email_address"
+            placeholder="Enter your email"
+            required
+            class="flex-1 px-4 py-3 bg-dark-800 border border-dark-700 rounded-lg text-white placeholder-dark-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+          />
+          <button
+            type="submit"
+            class="px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-dark-900"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h3 class="text-lg font-semibold text-white mb-4">Quick Links</h3>
+        <ul class="space-y-2">
+          <li>
+            <a href="/blog" class="text-dark-300 hover:text-primary-400 transition-colors duration-200">
+              Blog
+            </a>
+          </li>
+          <li>
+            <a href="/categories" class="text-dark-300 hover:text-primary-400 transition-colors duration-200">
+              Categories
+            </a>
+          </li>
+          <li>
+            <a href="/tags" class="text-dark-300 hover:text-primary-400 transition-colors duration-200">
+              Tags
+            </a>
+          </li>
+          <li>
+            <a href="/archive" class="text-dark-300 hover:text-primary-400 transition-colors duration-200">
+              Archive
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Footer -->
+    <div class="border-t border-dark-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+      <div class="text-dark-400 text-sm">
+        © {new Date().getFullYear()} Your Blog Name. All rights reserved.
+      </div>
+      <div class="flex space-x-6 mt-4 md:mt-0">
+        <a href="/privacy" class="text-dark-400 hover:text-primary-400 text-sm transition-colors duration-200">
+          Privacy Policy
+        </a>
+        <a href="/terms" class="text-dark-400 hover:text-primary-400 text-sm transition-colors duration-200">
+          Terms of Service
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ConvertKit Script -->
+<script async data-uid="" src="https://your-username.ck.page/your-username/index.js"></script>

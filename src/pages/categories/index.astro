@@ -1,0 +1,104 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+// Mock data for demonstration - replace with actual data from Pocketbase
+const categories = [
+  {
+    name: 'Web Development',
+    slug: 'web-development',
+    description: 'Articles about web development, frameworks, and programming.',
+    color: '#a855f7',
+    postCount: 3
+  },
+  {
+    name: 'Technology',
+    slug: 'technology',
+    description: 'Latest trends and insights in technology.',
+    color: '#10b981',
+    postCount: 1
+  },
+  {
+    name: 'Design',
+    slug: 'design',
+    description: 'Design principles, UI/UX, and visual design.',
+    color: '#f59e0b',
+    postCount: 2
+  },
+  {
+    name: 'Marketing',
+    slug: 'marketing',
+    description: 'Digital marketing strategies and SEO.',
+    color: '#ef4444',
+    postCount: 1
+  },
+  {
+    name: 'Performance',
+    slug: 'performance',
+    description: 'Website performance optimization techniques.',
+    color: '#06b6d4',
+    postCount: 1
+  }
+];
+---
+
+<Layout 
+  title="Categories" 
+  description="Browse our blog posts by category. Find content organized by topics including web development, technology, design, and more."
+>
+  <Header />
+  
+  <!-- Page Header -->
+  <section class="bg-dark-900 border-b border-dark-800 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h1 class="text-4xl font-bold text-white mb-4">Categories</h1>
+        <p class="text-xl text-dark-300 max-w-2xl mx-auto">
+          Browse our content organized by topics. Find articles that match your interests and expertise level.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Grid -->
+  <section class="py-16 bg-dark-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {categories.map(category => (
+          <div class="bg-dark-900 border border-dark-800 rounded-lg p-6 hover:border-primary-500/50 transition-all duration-300">
+            <div class="flex items-center justify-between mb-4">
+              <div 
+                class="w-4 h-4 rounded-full"
+                style={`background-color: ${category.color}`}
+              ></div>
+              <span class="text-sm text-dark-400">{category.postCount} posts</span>
+            </div>
+            
+            <h2 class="text-xl font-bold text-white mb-3">
+              <a href={`/category/${category.slug}`} class="hover:text-primary-400 transition-colors duration-200">
+                {category.name}
+              </a>
+            </h2>
+            
+            <p class="text-dark-300 mb-4">
+              {category.description}
+            </p>
+            
+            <a
+              href={`/category/${category.slug}`}
+              class="inline-flex items-center text-primary-400 hover:text-primary-300 transition-colors duration-200"
+            >
+              View Posts
+              <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>

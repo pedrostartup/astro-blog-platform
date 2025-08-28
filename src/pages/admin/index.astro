@@ -1,0 +1,209 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+
+// Mock data for demonstration - replace with actual data from Pocketbase
+const stats = {
+  totalPosts: 15,
+  publishedPosts: 12,
+  draftPosts: 3,
+  totalCategories: 5,
+  totalTags: 25,
+  newsletterSubscribers: 150
+};
+
+const recentPosts = [
+  {
+    id: '1',
+    title: 'Getting Started with Astro: A Modern Web Framework',
+    status: 'published',
+    published_at: '2024-01-15T10:00:00Z',
+    views: 1250
+  },
+  {
+    id: '2',
+    title: 'The Future of Static Site Generation',
+    status: 'published',
+    published_at: '2024-01-10T14:30:00Z',
+    views: 890
+  },
+  {
+    id: '3',
+    title: 'Building a Dark Theme with Tailwind CSS',
+    status: 'draft',
+    published_at: null,
+    views: 0
+  }
+];
+---
+
+<AdminLayout title="Dashboard">
+  <!-- Stats Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div class="bg-dark-900 border border-dark-800 rounded-lg p-6">
+      <div class="flex items-center">
+        <div class="p-2 bg-primary-600 rounded-lg">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
+          </svg>
+        </div>
+        <div class="ml-4">
+          <p class="text-sm font-medium text-dark-400">Total Posts</p>
+          <p class="text-2xl font-bold text-white">{stats.totalPosts}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-dark-900 border border-dark-800 rounded-lg p-6">
+      <div class="flex items-center">
+        <div class="p-2 bg-green-600 rounded-lg">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <div class="ml-4">
+          <p class="text-sm font-medium text-dark-400">Published</p>
+          <p class="text-2xl font-bold text-white">{stats.publishedPosts}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-dark-900 border border-dark-800 rounded-lg p-6">
+      <div class="flex items-center">
+        <div class="p-2 bg-yellow-600 rounded-lg">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <div class="ml-4">
+          <p class="text-sm font-medium text-dark-400">Drafts</p>
+          <p class="text-2xl font-bold text-white">{stats.draftPosts}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-dark-900 border border-dark-800 rounded-lg p-6">
+      <div class="flex items-center">
+        <div class="p-2 bg-blue-600 rounded-lg">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+          </svg>
+        </div>
+        <div class="ml-4">
+          <p class="text-sm font-medium text-dark-400">Subscribers</p>
+          <p class="text-2xl font-bold text-white">{stats.newsletterSubscribers}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <!-- Recent Posts -->
+    <div class="bg-dark-900 border border-dark-800 rounded-lg p-6">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-xl font-bold text-white">Recent Posts</h2>
+        <a href="/admin/posts" class="text-primary-400 hover:text-primary-300 text-sm font-medium">
+          View All
+        </a>
+      </div>
+      
+      <div class="space-y-4">
+        {recentPosts.map(post => (
+          <div class="flex items-center justify-between p-4 bg-dark-800 rounded-lg">
+            <div class="flex-1">
+              <h3 class="text-white font-medium truncate">{post.title}</h3>
+              <div class="flex items-center space-x-4 mt-1">
+                <span class={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${
+                  post.status === 'published' 
+                    ? 'bg-green-100 text-green-800' 
+                    : 'bg-yellow-100 text-yellow-800'
+                }`}>
+                  {post.status}
+                </span>
+                {post.published_at && (
+                  <span class="text-dark-400 text-sm">
+                    {new Date(post.published_at).toLocaleDateString()}
+                  </span>
+                )}
+              </div>
+            </div>
+            <div class="flex items-center space-x-2">
+              <span class="text-dark-400 text-sm">{post.views} views</span>
+              <a href={`/admin/posts/edit/${post.id}`} class="text-primary-400 hover:text-primary-300">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="bg-dark-900 border border-dark-800 rounded-lg p-6">
+      <h2 class="text-xl font-bold text-white mb-6">Quick Actions</h2>
+      
+      <div class="space-y-4">
+        <a
+          href="/admin/posts/new"
+          class="flex items-center p-4 bg-primary-600 hover:bg-primary-700 rounded-lg transition-colors duration-200"
+        >
+          <svg class="w-5 h-5 text-white mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+          </svg>
+          <span class="text-white font-medium">Create New Post</span>
+        </a>
+        
+        <a
+          href="/admin/categories/new"
+          class="flex items-center p-4 bg-dark-800 hover:bg-dark-700 rounded-lg transition-colors duration-200"
+        >
+          <svg class="w-5 h-5 text-white mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+          </svg>
+          <span class="text-white font-medium">Add Category</span>
+        </a>
+        
+        <a
+          href="/admin/tags/new"
+          class="flex items-center p-4 bg-dark-800 hover:bg-dark-700 rounded-lg transition-colors duration-200"
+        >
+          <svg class="w-5 h-5 text-white mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+          </svg>
+          <span class="text-white font-medium">Add Tag</span>
+        </a>
+        
+        <a
+          href="/admin/newsletter"
+          class="flex items-center p-4 bg-dark-800 hover:bg-dark-700 rounded-lg transition-colors duration-200"
+        >
+          <svg class="w-5 h-5 text-white mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+          </svg>
+          <span class="text-white font-medium">Manage Newsletter</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- System Info -->
+  <div class="mt-8 bg-dark-900 border border-dark-800 rounded-lg p-6">
+    <h2 class="text-xl font-bold text-white mb-4">System Information</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div>
+        <p class="text-sm font-medium text-dark-400">Categories</p>
+        <p class="text-lg font-semibold text-white">{stats.totalCategories}</p>
+      </div>
+      <div>
+        <p class="text-sm font-medium text-dark-400">Tags</p>
+        <p class="text-lg font-semibold text-white">{stats.totalTags}</p>
+      </div>
+      <div>
+        <p class="text-sm font-medium text-dark-400">Last Updated</p>
+        <p class="text-lg font-semibold text-white">{new Date().toLocaleDateString()}</p>
+      </div>
+    </div>
+  </div>
+</AdminLayout>

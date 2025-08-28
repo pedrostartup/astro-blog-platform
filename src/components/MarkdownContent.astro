@@ -1,0 +1,11 @@
+---
+export interface Props {
+  content: string;
+}
+
+const { content } = Astro.props;
+---
+
+<div class="prose prose-lg prose-invert max-w-none">
+  <div set:html={content} />
+</div>

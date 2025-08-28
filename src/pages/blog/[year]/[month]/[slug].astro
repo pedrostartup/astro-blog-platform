@@ -1,0 +1,1281 @@
+---
+import Layout from '../../../../layouts/Layout.astro';
+import Header from '../../../../components/Header.astro';
+import Footer from '../../../../components/Footer.astro';
+
+export async function getStaticPaths() {
+  // Mock data for demonstration - replace with actual data from Pocketbase
+  const posts = [
+    {
+      id: '1',
+      title: 'Getting Started with Astro: A Modern Web Framework',
+      slug: 'getting-started-with-astro',
+      content: `
+# Getting Started with Astro: A Modern Web Framework
+
+Astro is a modern web framework that allows you to build fast, content-focused websites. In this comprehensive guide, we'll explore how to get started with Astro and build your first project.
+
+## What is Astro?
+
+Astro is a web framework designed for content-rich websites. It's perfect for blogs, marketing sites, documentation, and e-commerce sites. Astro's key features include:
+
+- **Zero JavaScript by default**: Only send JavaScript when you need it
+- **Component Islands**: Mix and match different frameworks in one project
+- **Built-in performance**: Automatic image optimization, CSS optimization, and more
+- **TypeScript support**: First-class TypeScript support out of the box
+
+## Installation
+
+To create a new Astro project, run:
+
+\`\`\`bash
+npm create astro@latest my-astro-project
+\`\`\`
+
+This will start the Astro project creation wizard. You can choose from several templates or start with a minimal setup.
+
+## Project Structure
+
+A typical Astro project has the following structure:
+
+\`\`\`
+my-astro-project/
+├── public/
+├── src/
+│   ├── components/
+│   ├── layouts/
+│   └── pages/
+├── astro.config.mjs
+└── package.json
+\`\`\`
+
+## Creating Your First Page
+
+In Astro, pages are created in the \`src/pages/\` directory. Let's create a simple home page:
+
+\`\`\`astro
+---
+// src/pages/index.astro
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My Astro Site</title>
+  </head>
+  <body>
+    <h1>Welcome to my Astro site!</h1>
+  </body>
+</html>
+\`\`\`
+
+## Using Components
+
+Astro components are created with the \`.astro\` extension. Here's a simple component:
+
+\`\`\`astro
+---
+// src/components/Header.astro
+const title = "My Blog";
+---
+
+<header>
+  <h1>{title}</h1>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/blog">Blog</a>
+    <a href="/about">About</a>
+  </nav>
+</header>
+\`\`\`
+
+## Layouts
+
+Layouts are reusable page templates. They help maintain consistency across your site:
+
+\`\`\`astro
+---
+// src/layouts/Layout.astro
+export interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+\`\`\`
+
+## Styling
+
+Astro supports multiple styling approaches:
+
+- **CSS**: Write regular CSS files
+- **CSS Modules**: Scoped CSS with \`.module.css\` files
+- **Tailwind CSS**: Utility-first CSS framework
+- **Sass/SCSS**: Preprocessor support
+
+## Deployment
+
+Astro sites can be deployed to various platforms:
+
+- **Netlify**: Perfect for static sites
+- **Vercel**: Great for full-stack applications
+- **GitHub Pages**: Free hosting for open source projects
+- **Cloudflare Pages**: Fast global CDN
+
+## Conclusion
+
+Astro is an excellent choice for building modern, performant websites. Its focus on content and performance makes it ideal for blogs, documentation sites, and marketing pages.
+
+Start building with Astro today and experience the benefits of a framework designed for the modern web!
+      `,
+      excerpt: 'Learn how to build fast, modern websites with Astro. This comprehensive guide covers everything from installation to deployment.',
+      featured_image: '/images/astro-hero.svg',
+      featured_image_alt: 'Astro framework logo and code',
+      published_at: '2024-01-15T10:00:00Z',
+      reading_time: 8,
+      category: {
+        name: 'Web Development',
+        slug: 'web-development',
+        color: '#a855f7'
+      },
+      tags: [
+        { name: 'Astro', slug: 'astro' },
+        { name: 'JavaScript', slug: 'javascript' },
+        { name: 'Web Development', slug: 'web-development' }
+      ],
+      author: 'Blog Author'
+    },
+    {
+      id: '2',
+      title: 'The Future of Static Site Generation',
+      slug: 'future-of-static-site-generation',
+      content: `
+# The Future of Static Site Generation
+
+Static site generation has evolved significantly over the past decade. From simple static HTML files to sophisticated frameworks that offer the best of both worlds - the performance of static sites with the flexibility of dynamic applications.
+
+## What is Static Site Generation?
+
+Static site generation (SSG) is a web development technique that pre-builds all pages of a website at build time, rather than generating them on-demand when a user requests them. This approach offers several advantages:
+
+- **Performance**: Pages load instantly since they're pre-built
+- **Security**: No server-side code execution means fewer attack vectors
+- **Scalability**: Static files can be served from CDNs worldwide
+- **Cost**: Lower hosting costs due to reduced server requirements
+
+## Modern SSG Frameworks
+
+Today's static site generators offer features that rival dynamic frameworks:
+
+### Astro
+Astro's unique approach of "component islands" allows you to mix static and interactive components seamlessly.
+
+### Next.js
+Next.js offers static generation with the option to add server-side rendering where needed.
+
+### Gatsby
+Gatsby's GraphQL data layer and plugin ecosystem make it powerful for complex sites.
+
+### Hugo
+Hugo's speed and simplicity make it perfect for content-heavy sites.
+
+## The Hybrid Approach
+
+Modern SSG frameworks are moving towards a hybrid approach:
+
+- **Static by default**: Pages are pre-built for optimal performance
+- **Dynamic when needed**: Interactive features are added as JavaScript islands
+- **Incremental Static Regeneration**: Pages can be updated without full rebuilds
+- **Edge Functions**: Serverless functions for dynamic functionality
+
+## Performance Benefits
+
+Static sites consistently outperform dynamic sites:
+
+- **First Contentful Paint**: Often under 1 second
+- **Time to Interactive**: Minimal JavaScript means faster interaction
+- **Core Web Vitals**: Excellent scores across all metrics
+- **SEO**: Search engines love fast-loading pages
+
+## Developer Experience
+
+Modern SSG frameworks prioritize developer experience:
+
+- **Hot reloading**: Instant feedback during development
+- **TypeScript support**: Full type safety
+- **Component libraries**: Rich ecosystems of reusable components
+- **Deployment integration**: One-command deployment to various platforms
+
+## The Future
+
+The future of static site generation looks bright:
+
+- **Web Components**: Native browser components for better performance
+- **WebAssembly**: Near-native performance for complex applications
+- **Edge Computing**: Processing closer to users for better performance
+- **AI Integration**: Automated content generation and optimization
+
+## Conclusion
+
+Static site generation is not just a trend - it's the future of web development. As frameworks continue to evolve and offer more features while maintaining performance benefits, we'll see more sites adopting this approach.
+
+The key is choosing the right tool for the job and understanding when to use static generation versus when dynamic features are necessary.
+      `,
+      excerpt: 'Explore the latest trends in static site generation and how they are shaping the future of web development.',
+      featured_image: '/images/static-sites.svg',
+      featured_image_alt: 'Static site generation concept',
+      published_at: '2024-01-10T14:30:00Z',
+      reading_time: 12,
+      category: {
+        name: 'Technology',
+        slug: 'technology',
+        color: '#10b981'
+      },
+      tags: [
+        { name: 'Static Sites', slug: 'static-sites' },
+        { name: 'Performance', slug: 'performance' },
+        { name: 'Web Development', slug: 'web-development' }
+      ],
+      author: 'Blog Author'
+    },
+    {
+      id: '3',
+      title: 'Building a Dark Theme with Tailwind CSS',
+      slug: 'building-dark-theme-tailwind-css',
+      content: `
+# Building a Dark Theme with Tailwind CSS
+
+Dark themes have become increasingly popular in modern web design. They not only look sleek and modern but also reduce eye strain in low-light environments. In this guide, we'll explore how to create a beautiful dark theme using Tailwind CSS.
+
+## Why Dark Themes Matter
+
+Dark themes offer several benefits:
+
+- **Reduced Eye Strain**: Less blue light exposure in low-light conditions
+- **Battery Savings**: OLED screens use less power with dark themes
+- **Modern Aesthetic**: Sleek, professional appearance
+- **Accessibility**: Better contrast for some users
+
+## Setting Up Tailwind CSS
+
+First, let's set up Tailwind CSS with dark mode support:
+
+\`\`\`bash
+npm install -D tailwindcss
+npx tailwindcss init
+\`\`\`
+
+Configure your \`tailwind.config.js\`:
+
+\`\`\`javascript
+module.exports = {
+  darkMode: 'class', // Enable class-based dark mode
+  content: ['./src/**/*.{html,js,ts,jsx,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        dark: {
+          50: '#f8fafc',
+          100: '#f1f5f9',
+          200: '#e2e8f0',
+          300: '#cbd5e1',
+          400: '#94a3b8',
+          500: '#64748b',
+          600: '#475569',
+          700: '#334155',
+          800: '#1e293b',
+          900: '#0f172a',
+          950: '#020617',
+        }
+      }
+    }
+  }
+}
+\`\`\`
+
+## Color Palette Design
+
+A good dark theme uses a carefully crafted color palette:
+
+### Background Colors
+- **Primary Background**: Very dark gray (#0f172a)
+- **Secondary Background**: Slightly lighter gray (#1e293b)
+- **Card Background**: Medium gray (#334155)
+
+### Text Colors
+- **Primary Text**: Light gray (#f8fafc)
+- **Secondary Text**: Medium gray (#cbd5e1)
+- **Muted Text**: Dark gray (#64748b)
+
+### Accent Colors
+- **Primary**: Purple (#a855f7)
+- **Success**: Green (#10b981)
+- **Warning**: Yellow (#f59e0b)
+- **Error**: Red (#ef4444)
+
+## Component Examples
+
+### Button Component
+\`\`\`html
+<button class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg transition-colors">
+  Click me
+</button>
+\`\`\`
+
+### Card Component
+\`\`\`html
+<div class="bg-dark-800 border border-dark-700 rounded-lg p-6">
+  <h3 class="text-white font-semibold mb-2">Card Title</h3>
+  <p class="text-dark-300">Card content goes here.</p>
+</div>
+\`\`\`
+
+### Navigation
+\`\`\`html
+<nav class="bg-dark-900 border-b border-dark-800">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex items-center justify-between h-16">
+      <a href="/" class="text-white font-bold">Logo</a>
+      <div class="flex space-x-4">
+        <a href="/" class="text-dark-300 hover:text-white transition-colors">Home</a>
+        <a href="/about" class="text-dark-300 hover:text-white transition-colors">About</a>
+      </div>
+    </div>
+  </div>
+</nav>
+\`\`\`
+
+## Dark Mode Toggle
+
+Implement a dark mode toggle:
+
+\`\`\`javascript
+function toggleDarkMode() {
+  if (document.documentElement.classList.contains('dark')) {
+    document.documentElement.classList.remove('dark');
+    localStorage.setItem('theme', 'light');
+  } else {
+    document.documentElement.classList.add('dark');
+    localStorage.setItem('theme', 'dark');
+  }
+}
+
+// Check for saved theme preference
+if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+  document.documentElement.classList.add('dark');
+} else {
+  document.documentElement.classList.remove('dark');
+}
+\`\`\`
+
+## Accessibility Considerations
+
+When designing dark themes, consider accessibility:
+
+- **Contrast Ratios**: Ensure text meets WCAG AA standards (4.5:1 for normal text)
+- **Color Blindness**: Don't rely solely on color to convey information
+- **Focus States**: Clear focus indicators for keyboard navigation
+- **Reduced Motion**: Respect user preferences for motion
+
+## Testing Your Theme
+
+Test your dark theme across different scenarios:
+
+- **Different Devices**: Mobile, tablet, desktop
+- **Various Browsers**: Chrome, Firefox, Safari, Edge
+- **Accessibility Tools**: Screen readers, high contrast mode
+- **User Preferences**: System dark mode settings
+
+## Conclusion
+
+Creating a beautiful dark theme with Tailwind CSS is straightforward when you follow best practices. Focus on contrast, consistency, and accessibility to create a theme that users will love.
+
+Remember that dark themes should enhance the user experience, not just look cool. Always test with real users and gather feedback to improve your design.
+      `,
+      excerpt: 'Create beautiful dark themes using Tailwind CSS. Learn best practices for color schemes and accessibility.',
+      featured_image: '/images/dark-theme.svg',
+      featured_image_alt: 'Dark theme interface design',
+      published_at: '2024-01-05T09:15:00Z',
+      reading_time: 6,
+      category: {
+        name: 'Design',
+        slug: 'design',
+        color: '#f59e0b'
+      },
+      tags: [
+        { name: 'Tailwind CSS', slug: 'tailwind-css' },
+        { name: 'Design', slug: 'design' },
+        { name: 'CSS', slug: 'css' }
+      ],
+      author: 'Blog Author'
+    },
+    {
+      id: '4',
+      title: 'SEO Best Practices for Modern Websites',
+      slug: 'seo-best-practices-modern-websites',
+      content: `
+# SEO Best Practices for Modern Websites
+
+Search Engine Optimization (SEO) is crucial for any website that wants to be found online. In today's competitive digital landscape, implementing proper SEO practices can make the difference between success and obscurity.
+
+## What is SEO?
+
+SEO is the practice of optimizing your website to rank higher in search engine results pages (SERPs). It involves both technical and content-based strategies to improve visibility and drive organic traffic.
+
+## Technical SEO Fundamentals
+
+### Page Speed
+Google considers page speed as a ranking factor. Optimize your site by:
+
+- **Image Optimization**: Compress images and use modern formats (WebP, AVIF)
+- **Minification**: Minify CSS, JavaScript, and HTML
+- **Caching**: Implement browser and server-side caching
+- **CDN**: Use a Content Delivery Network for global performance
+
+### Mobile-First Design
+With mobile-first indexing, ensure your site works perfectly on mobile devices:
+
+- **Responsive Design**: Adapt to all screen sizes
+- **Touch-Friendly**: Appropriate button sizes and spacing
+- **Fast Loading**: Optimize for slower mobile connections
+
+### Core Web Vitals
+Google's Core Web Vitals measure user experience:
+
+- **Largest Contentful Paint (LCP)**: Should be under 2.5 seconds
+- **First Input Delay (FID)**: Should be under 100 milliseconds
+- **Cumulative Layout Shift (CLS)**: Should be under 0.1
+
+## On-Page SEO
+
+### Title Tags
+Your title tag is crucial for SEO:
+
+- **Length**: Keep under 60 characters
+- **Keywords**: Include primary keywords naturally
+- **Branding**: Include your brand name
+- **Uniqueness**: Each page should have a unique title
+
+### Meta Descriptions
+Meta descriptions appear in search results:
+
+- **Length**: 150-160 characters
+- **Call to Action**: Encourage clicks
+- **Keywords**: Include relevant keywords
+- **Accuracy**: Accurately describe the page content
+
+### Header Tags
+Use header tags to structure your content:
+
+- **H1**: One per page, include primary keyword
+- **H2-H6**: Use for content hierarchy
+- **Keywords**: Include relevant keywords naturally
+
+### Content Quality
+High-quality content is essential:
+
+- **Original Content**: Create unique, valuable content
+- **Keyword Research**: Target relevant keywords
+- **Content Length**: Aim for comprehensive coverage
+- **Regular Updates**: Keep content fresh and relevant
+
+## Technical SEO Elements
+
+### Schema Markup
+Implement structured data to help search engines understand your content:
+
+\`\`\`html
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Your Article Title",
+  "author": {
+    "@type": "Person",
+    "name": "Author Name"
+  },
+  "datePublished": "2024-01-15",
+  "dateModified": "2024-01-15"
+}
+</script>
+\`\`\`
+
+### XML Sitemaps
+Create and submit XML sitemaps to search engines:
+
+- **Include All Pages**: List all important pages
+- **Update Regularly**: Keep sitemap current
+- **Submit to Search Engines**: Use Google Search Console
+
+### Robots.txt
+Control search engine crawling:
+
+\`\`\`txt
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+Sitemap: https://yoursite.com/sitemap.xml
+\`\`\`
+
+## Content Strategy
+
+### Keyword Research
+Find the right keywords to target:
+
+- **Search Volume**: Target keywords with sufficient search volume
+- **Competition**: Balance difficulty with opportunity
+- **Intent**: Match user search intent
+- **Long-tail Keywords**: Target specific, less competitive terms
+
+### Content Types
+Diversify your content strategy:
+
+- **Blog Posts**: Regular, informative content
+- **How-to Guides**: Step-by-step instructions
+- **Case Studies**: Real-world examples
+- **Infographics**: Visual content for social sharing
+
+### Internal Linking
+Build a strong internal linking structure:
+
+- **Relevant Links**: Link to related content
+- **Anchor Text**: Use descriptive anchor text
+- **Site Architecture**: Create logical content hierarchy
+
+## Local SEO
+
+For local businesses, implement local SEO strategies:
+
+- **Google My Business**: Optimize your listing
+- **Local Keywords**: Target location-based searches
+- **Local Citations**: Consistent NAP (Name, Address, Phone) across the web
+- **Customer Reviews**: Encourage and respond to reviews
+
+## Measuring Success
+
+Track your SEO performance:
+
+- **Google Search Console**: Monitor search performance
+- **Google Analytics**: Track traffic and user behavior
+- **Ranking Tools**: Monitor keyword positions
+- **Conversion Tracking**: Measure business impact
+
+## Common SEO Mistakes
+
+Avoid these common pitfalls:
+
+- **Keyword Stuffing**: Don't overuse keywords unnaturally
+- **Duplicate Content**: Ensure each page has unique content
+- **Broken Links**: Regularly check and fix broken links
+- **Ignoring Mobile**: Don't neglect mobile optimization
+- **Slow Loading**: Don't let slow pages hurt your rankings
+
+## Conclusion
+
+SEO is a long-term strategy that requires consistent effort and optimization. Focus on creating valuable content, optimizing for user experience, and following technical best practices.
+
+Remember that SEO is about helping users find what they're looking for. If you focus on providing value to your audience, search engines will reward you with better rankings.
+      `,
+      excerpt: 'Learn the essential SEO techniques that will help your website rank higher in search engines.',
+      featured_image: '/images/seo.svg',
+      featured_image_alt: 'SEO optimization concept',
+      published_at: '2024-01-01T11:00:00Z',
+      reading_time: 10,
+      category: {
+        name: 'Marketing',
+        slug: 'marketing',
+        color: '#ef4444'
+      },
+      tags: [
+        { name: 'SEO', slug: 'seo' },
+        { name: 'Marketing', slug: 'marketing' },
+        { name: 'Web Development', slug: 'web-development' }
+      ],
+      author: 'Blog Author'
+    },
+    {
+      id: '5',
+      title: 'Performance Optimization Techniques',
+      slug: 'performance-optimization-techniques',
+      content: `
+# Performance Optimization Techniques
+
+Website performance is crucial for user experience, SEO, and business success. In this comprehensive guide, we'll explore various techniques to optimize your website's performance.
+
+## Why Performance Matters
+
+Performance impacts multiple aspects of your website:
+
+- **User Experience**: Faster sites provide better user experience
+- **SEO Rankings**: Google considers page speed as a ranking factor
+- **Conversion Rates**: Faster sites typically have higher conversion rates
+- **Bounce Rates**: Slow sites lead to higher bounce rates
+- **Mobile Users**: Performance is especially critical for mobile users
+
+## Measuring Performance
+
+Before optimizing, establish performance baselines:
+
+### Core Web Vitals
+- **Largest Contentful Paint (LCP)**: Measures loading performance
+- **First Input Delay (FID)**: Measures interactivity
+- **Cumulative Layout Shift (CLS)**: Measures visual stability
+
+### Performance Tools
+- **Lighthouse**: Comprehensive performance auditing
+- **PageSpeed Insights**: Google's performance analysis tool
+- **WebPageTest**: Detailed performance testing
+- **GTmetrix**: Performance monitoring and reporting
+
+## Image Optimization
+
+Images often account for the largest portion of page weight:
+
+### Image Formats
+- **WebP**: Modern format with excellent compression
+- **AVIF**: Next-generation format with superior compression
+- **JPEG**: Good for photographs
+- **PNG**: Good for graphics with transparency
+
+### Optimization Techniques
+\`\`\`html
+<!-- Responsive images -->
+<img src="image-800w.jpg" 
+     srcset="image-400w.jpg 400w, image-800w.jpg 800w, image-1200w.jpg 1200w"
+     sizes="(max-width: 600px) 400px, (max-width: 1200px) 800px, 1200px"
+     alt="Description">
+
+<!-- Lazy loading -->
+<img src="image.jpg" loading="lazy" alt="Description">
+\`\`\`
+
+### Image Compression
+- **Lossless Compression**: Maintains quality while reducing file size
+- **Lossy Compression**: Acceptable quality loss for significant size reduction
+- **Progressive JPEGs**: Load from low to high quality
+
+## CSS and JavaScript Optimization
+
+### CSS Optimization
+\`\`\`css
+/* Critical CSS inlining */
+<style>
+  /* Only include above-the-fold styles */
+  .header { /* styles */ }
+  .hero { /* styles */ }
+</style>
+
+/* Non-critical CSS loading */
+<link rel="preload" href="styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+\`\`\`
+
+### JavaScript Optimization
+\`\`\`javascript
+// Code splitting
+import('./heavy-module.js').then(module => {
+  // Load heavy functionality on demand
+});
+
+// Tree shaking
+import { specificFunction } from 'large-library';
+
+// Minification and compression
+// Use build tools to minify and compress JavaScript
+\`\`\`
+
+## Caching Strategies
+
+### Browser Caching
+\`\`\`html
+<!-- Cache static assets -->
+<link rel="stylesheet" href="styles.css">
+<script src="script.js"></script>
+
+<!-- Cache busting -->
+<link rel="stylesheet" href="styles.css?v=1.2.3">
+\`\`\`
+
+### Server-Side Caching
+- **CDN Caching**: Use Content Delivery Networks
+- **Database Caching**: Cache frequently accessed data
+- **Application Caching**: Cache rendered pages and components
+
+## Resource Loading
+
+### Critical Resources
+\`\`\`html
+<!-- Preload critical resources -->
+<link rel="preload" href="critical.css" as="style">
+<link rel="preload" href="critical.js" as="script">
+
+<!-- DNS prefetching -->
+<link rel="dns-prefetch" href="//cdn.example.com">
+<link rel="preconnect" href="//cdn.example.com">
+\`\`\`
+
+### Non-Critical Resources
+\`\`\`html
+<!-- Defer non-critical JavaScript -->
+<script defer src="non-critical.js"></script>
+
+<!-- Async loading -->
+<script async src="analytics.js"></script>
+\`\`\`
+
+## Server Optimization
+
+### Compression
+Enable gzip or Brotli compression on your server:
+
+\`\`\`nginx
+# Nginx configuration
+gzip on;
+gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript;
+\`\`\`
+
+### HTTP/2
+Upgrade to HTTP/2 for better performance:
+- **Multiplexing**: Multiple requests over single connection
+- **Server Push**: Proactively send resources
+- **Header Compression**: Reduce overhead
+
+## Database Optimization
+
+### Query Optimization
+- **Indexing**: Proper database indexing
+- **Query Optimization**: Efficient database queries
+- **Connection Pooling**: Reuse database connections
+- **Caching**: Cache database results
+
+### Content Delivery
+- **Static Generation**: Pre-build pages where possible
+- **Incremental Static Regeneration**: Update pages without full rebuilds
+- **Edge Computing**: Process data closer to users
+
+## Monitoring and Maintenance
+
+### Performance Monitoring
+- **Real User Monitoring (RUM)**: Track actual user experience
+- **Synthetic Monitoring**: Regular performance testing
+- **Alerting**: Set up performance alerts
+- **Trend Analysis**: Monitor performance over time
+
+### Regular Optimization
+- **Audit Regularly**: Monthly performance audits
+- **Update Dependencies**: Keep libraries and frameworks updated
+- **Remove Unused Code**: Eliminate dead code
+- **Optimize Third-Party Scripts**: Minimize impact of external scripts
+
+## Mobile Optimization
+
+### Mobile-First Design
+- **Responsive Design**: Adapt to all screen sizes
+- **Touch Optimization**: Appropriate touch targets
+- **Mobile Performance**: Optimize for slower connections
+
+### Progressive Web Apps (PWA)
+- **Service Workers**: Offline functionality
+- **App Manifest**: Installable web apps
+- **Push Notifications**: Engage users
+
+## Conclusion
+
+Performance optimization is an ongoing process that requires regular monitoring and updates. Focus on the biggest impact areas first: images, critical resources, and caching.
+
+Remember that performance is not just about speed - it's about providing the best possible user experience. Every millisecond counts in today's competitive web landscape.
+      `,
+      excerpt: 'Discover proven techniques to improve your website\'s loading speed and user experience.',
+      featured_image: '/images/performance.svg',
+      featured_image_alt: 'Performance optimization',
+      published_at: '2023-12-28T16:45:00Z',
+      reading_time: 15,
+      category: {
+        name: 'Performance',
+        slug: 'performance',
+        color: '#06b6d4'
+      },
+      tags: [
+        { name: 'Performance', slug: 'performance' },
+        { name: 'Optimization', slug: 'optimization' },
+        { name: 'Web Development', slug: 'web-development' }
+      ],
+      author: 'Blog Author'
+    },
+    {
+      id: '6',
+      title: 'The Art of Responsive Design',
+      slug: 'art-of-responsive-design',
+      content: `
+# The Art of Responsive Design
+
+Responsive design is not just a trend - it's a fundamental approach to web design that ensures your website works perfectly across all devices and screen sizes. In this guide, we'll explore the principles and techniques of responsive design.
+
+## What is Responsive Design?
+
+Responsive design is an approach to web design that makes web pages render well on a variety of devices and window or screen sizes. It involves creating flexible layouts that adapt to different screen sizes and orientations.
+
+## Core Principles
+
+### Mobile-First Design
+Start with the mobile experience and progressively enhance for larger screens:
+
+\`\`\`css
+/* Mobile-first approach */
+.container {
+  width: 100%;
+  padding: 1rem;
+}
+
+/* Tablet and up */
+@media (min-width: 768px) {
+  .container {
+    max-width: 750px;
+    margin: 0 auto;
+  }
+}
+
+/* Desktop and up */
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1000px;
+  }
+}
+\`\`\`
+
+### Flexible Grids
+Use CSS Grid and Flexbox for flexible layouts:
+
+\`\`\`css
+/* CSS Grid example */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+/* Flexbox example */
+.flex-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.flex-item {
+  flex: 1 1 300px;
+}
+\`\`\`
+
+### Flexible Images
+Ensure images scale properly:
+
+\`\`\`css
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+\`\`\`
+
+## Breakpoint Strategy
+
+### Common Breakpoints
+- **Mobile**: 320px - 767px
+- **Tablet**: 768px - 1023px
+- **Desktop**: 1024px - 1439px
+- **Large Desktop**: 1440px+
+
+### Tailwind CSS Breakpoints
+\`\`\`css
+/* Tailwind's default breakpoints */
+sm: 640px   /* Small devices */
+md: 768px   /* Medium devices */
+lg: 1024px  /* Large devices */
+xl: 1280px  /* Extra large devices */
+2xl: 1536px /* 2X large devices */
+\`\`\`
+
+## Responsive Typography
+
+### Fluid Typography
+Scale text size based on viewport width:
+
+\`\`\`css
+/* Fluid typography */
+h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1.2;
+}
+
+p {
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  line-height: 1.6;
+}
+\`\`\`
+
+### Readable Line Lengths
+Maintain optimal line lengths across devices:
+
+\`\`\`css
+.container {
+  max-width: 65ch; /* Optimal reading width */
+  margin: 0 auto;
+}
+\`\`\`
+
+## Navigation Patterns
+
+### Mobile Navigation
+\`\`\`html
+<!-- Hamburger menu for mobile -->
+<nav class="mobile-nav">
+  <button class="hamburger" aria-label="Toggle menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  
+  <div class="nav-menu">
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+  </div>
+</nav>
+\`\`\`
+
+### Desktop Navigation
+\`\`\`html
+<!-- Horizontal navigation for desktop -->
+<nav class="desktop-nav">
+  <a href="/">Home</a>
+  <a href="/about">About</a>
+  <a href="/contact">Contact</a>
+</nav>
+\`\`\`
+
+## Responsive Images
+
+### Picture Element
+\`\`\`html
+<picture>
+  <source media="(min-width: 1024px)" srcset="large.jpg">
+  <source media="(min-width: 768px)" srcset="medium.jpg">
+  <img src="small.jpg" alt="Description">
+</picture>
+\`\`\`
+
+### Art Direction
+\`\`\`html
+<picture>
+  <source media="(min-width: 768px)" srcset="landscape.jpg">
+  <img src="portrait.jpg" alt="Description">
+</picture>
+\`\`\`
+
+## Touch-Friendly Design
+
+### Touch Targets
+Ensure touch targets are appropriately sized:
+
+\`\`\`css
+/* Minimum touch target size */
+.button, .link {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 12px 16px;
+}
+\`\`\`
+
+### Touch Gestures
+Support common touch gestures:
+
+\`\`\`javascript
+// Swipe detection
+let startX, startY;
+
+element.addEventListener('touchstart', (e) => {
+  startX = e.touches[0].clientX;
+  startY = e.touches[0].clientY;
+});
+
+element.addEventListener('touchend', (e) => {
+  const endX = e.changedTouches[0].clientX;
+  const endY = e.changedTouches[0].clientY;
+  
+  const diffX = startX - endX;
+  const diffY = startY - endY;
+  
+  if (Math.abs(diffX) > Math.abs(diffY)) {
+    // Horizontal swipe
+    if (diffX > 0) {
+      // Swipe left
+    } else {
+      // Swipe right
+    }
+  }
+});
+\`\`\`
+
+## Performance Considerations
+
+### Optimize for Mobile
+- **Reduce HTTP Requests**: Minimize the number of requests
+- **Optimize Images**: Use appropriate image sizes
+- **Minimize JavaScript**: Reduce JavaScript payload
+- **Use CDNs**: Leverage Content Delivery Networks
+
+### Progressive Enhancement
+\`\`\`javascript
+// Check for feature support
+if ('IntersectionObserver' in window) {
+  // Use modern API
+  const observer = new IntersectionObserver(callback);
+} else {
+  // Fallback for older browsers
+  // Load images immediately
+}
+\`\`\`
+
+## Testing Responsive Design
+
+### Device Testing
+- **Real Devices**: Test on actual devices
+- **Browser DevTools**: Use responsive design mode
+- **Cross-Browser Testing**: Test across different browsers
+- **Accessibility Testing**: Ensure accessibility on all devices
+
+### Tools
+- **Chrome DevTools**: Responsive design mode
+- **BrowserStack**: Cross-browser testing
+- **Lighthouse**: Performance and accessibility testing
+- **WAVE**: Web accessibility evaluation
+
+## Common Responsive Patterns
+
+### Card Layouts
+\`\`\`css
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+\`\`\`
+
+### Sidebar Layouts
+\`\`\`css
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .layout {
+    grid-template-columns: 1fr 300px;
+  }
+}
+\`\`\`
+
+## Conclusion
+
+Responsive design is essential in today's multi-device world. By following mobile-first principles, using flexible layouts, and testing thoroughly, you can create websites that provide excellent experiences across all devices.
+
+Remember that responsive design is not just about making things fit - it's about creating the best possible experience for each user, regardless of their device or screen size.
+      `,
+      excerpt: 'Master the principles of responsive design to create websites that work perfectly on all devices.',
+      featured_image: '/images/responsive.svg',
+      featured_image_alt: 'Responsive design concept',
+      published_at: '2023-12-25T13:20:00Z',
+      reading_time: 9,
+      category: {
+        name: 'Design',
+        slug: 'design',
+        color: '#f59e0b'
+      },
+      tags: [
+        { name: 'Responsive Design', slug: 'responsive-design' },
+        { name: 'CSS', slug: 'css' },
+        { name: 'Design', slug: 'design' }
+      ],
+      author: 'Blog Author'
+    }
+  ];
+
+  return posts.map(post => {
+    const date = new Date(post.published_at);
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    
+    return {
+      params: {
+        year: year.toString(),
+        month: month,
+        slug: post.slug
+      },
+      props: { post }
+    };
+  });
+}
+
+const { post } = Astro.props;
+const { Content } = await post.content ? await import('../../../../components/MarkdownContent.astro') : { Content: null };
+
+// Format date
+const formattedDate = new Date(post.published_at).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric'
+});
+
+// Calculate reading time
+const readingTime = post.reading_time || Math.ceil((post.content?.length || 0) / 200);
+---
+
+<Layout 
+  title={post.title}
+  description={post.excerpt}
+  image={post.featured_image}
+  type="article"
+  publishedTime={post.published_at}
+  author={post.author}
+  tags={post.tags?.map(tag => tag.name) || []}
+>
+  <Header />
+  
+  <article class="bg-dark-950 min-h-screen">
+    <!-- Hero Section -->
+    {post.featured_image && (
+      <div class="relative h-96 overflow-hidden">
+        <img
+          src={post.featured_image}
+          alt={post.featured_image_alt || post.title}
+          class="w-full h-full object-cover"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-dark-900/80 to-transparent"></div>
+      </div>
+    )}
+
+    <!-- Article Content -->
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <!-- Article Header -->
+      <header class="mb-12">
+        <!-- Category -->
+        {post.category && (
+          <div class="mb-4">
+            <a
+              href={`/category/${post.category.slug}`}
+              class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium"
+              style={post.category.color ? `background-color: ${post.category.color}20; color: ${post.category.color}` : 'background-color: #a855f720; color: #a855f7'}
+            >
+              {post.category.name}
+            </a>
+          </div>
+        )}
+
+        <!-- Title -->
+        <h1 class="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+          {post.title}
+        </h1>
+
+        <!-- Excerpt -->
+        {post.excerpt && (
+          <p class="text-xl text-dark-300 mb-6 leading-relaxed">
+            {post.excerpt}
+          </p>
+        )}
+
+        <!-- Meta -->
+        <div class="flex flex-wrap items-center gap-6 text-dark-400 text-sm">
+          <time datetime={post.published_at}>
+            {formattedDate}
+          </time>
+          <span class="flex items-center gap-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            {readingTime} min read
+          </span>
+          {post.author && (
+            <span>By {post.author}</span>
+          )}
+        </div>
+
+        <!-- Tags -->
+        {post.tags && post.tags.length > 0 && (
+          <div class="flex flex-wrap gap-2 mt-6">
+            {post.tags.map(tag => (
+              <a
+                href={`/tag/${tag.slug}`}
+                class="text-sm text-primary-400 hover:text-primary-300 transition-colors duration-200"
+              >
+                #{tag.name}
+              </a>
+            ))}
+          </div>
+        )}
+      </header>
+
+      <!-- Article Body -->
+      <div class="prose prose-lg prose-invert max-w-none">
+        {Content ? <Content content={post.content} /> : (
+          <div set:html={post.content} />
+        )}
+      </div>
+
+      <!-- Newsletter Signup -->
+      <div class="mt-16 p-8 bg-dark-900 border border-dark-800 rounded-lg">
+        <h3 class="text-2xl font-bold text-white mb-4">Stay Updated</h3>
+        <p class="text-dark-300 mb-6">
+          Subscribe to our newsletter and never miss our latest posts. Get insights delivered directly to your inbox.
+        </p>
+        
+        <!-- ConvertKit Newsletter Form -->
+        <form 
+          action="https://app.convertkit.com/forms/YOUR_CONVERTKIT_FORM_ID/subscriptions"
+          method="post"
+          class="flex flex-col sm:flex-row gap-3 max-w-md"
+          data-sv-form="YOUR_CONVERTKIT_FORM_ID"
+          data-uid=""
+          data-format="inline"
+          data-version="5"
+        >
+          <input
+            type="email"
+            name="email_address"
+            placeholder="Enter your email"
+            required
+            class="flex-1 px-4 py-3 bg-dark-800 border border-dark-700 rounded-lg text-white placeholder-dark-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+          />
+          <button
+            type="submit"
+            class="px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-dark-900"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+  </article>
+
+  <Footer />
+</Layout>

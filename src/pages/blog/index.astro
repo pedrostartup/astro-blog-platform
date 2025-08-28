@@ -1,0 +1,209 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import BlogCard from '../../components/BlogCard.astro';
+
+// Mock data for demonstration - replace with actual data from Pocketbase
+const allPosts = [
+  {
+    id: '1',
+    title: 'Getting Started with Astro: A Modern Web Framework',
+    slug: 'getting-started-with-astro',
+    excerpt: 'Learn how to build fast, modern websites with Astro. This comprehensive guide covers everything from installation to deployment.',
+    featured_image: '/images/astro-hero.svg',
+    featured_image_alt: 'Astro framework logo and code',
+    published_at: '2024-01-15T10:00:00Z',
+    reading_time: 8,
+    category: {
+      name: 'Web Development',
+      slug: 'web-development',
+      color: '#a855f7'
+    },
+    tags: [
+      { name: 'Astro', slug: 'astro' },
+      { name: 'JavaScript', slug: 'javascript' },
+      { name: 'Web Development', slug: 'web-development' }
+    ]
+  },
+  {
+    id: '2',
+    title: 'The Future of Static Site Generation',
+    slug: 'future-of-static-site-generation',
+    excerpt: 'Explore the latest trends in static site generation and how they\'re shaping the future of web development.',
+    featured_image: '/images/static-sites.svg',
+    featured_image_alt: 'Static site generation concept',
+    published_at: '2024-01-10T14:30:00Z',
+    reading_time: 12,
+    category: {
+      name: 'Technology',
+      slug: 'technology',
+      color: '#10b981'
+    },
+    tags: [
+      { name: 'Static Sites', slug: 'static-sites' },
+      { name: 'Performance', slug: 'performance' },
+      { name: 'Web Development', slug: 'web-development' }
+    ]
+  },
+  {
+    id: '3',
+    title: 'Building a Dark Theme with Tailwind CSS',
+    slug: 'building-dark-theme-tailwind-css',
+    excerpt: 'Create beautiful dark themes using Tailwind CSS. Learn best practices for color schemes and accessibility.',
+    featured_image: '/images/dark-theme.svg',
+    featured_image_alt: 'Dark theme interface design',
+    published_at: '2024-01-05T09:15:00Z',
+    reading_time: 6,
+    category: {
+      name: 'Design',
+      slug: 'design',
+      color: '#f59e0b'
+    },
+    tags: [
+      { name: 'Tailwind CSS', slug: 'tailwind-css' },
+      { name: 'Design', slug: 'design' },
+      { name: 'CSS', slug: 'css' }
+    ]
+  },
+  {
+    id: '4',
+    title: 'SEO Best Practices for Modern Websites',
+    slug: 'seo-best-practices-modern-websites',
+    excerpt: 'Learn the essential SEO techniques that will help your website rank higher in search engines.',
+    featured_image: '/images/seo.svg',
+    featured_image_alt: 'SEO optimization concept',
+    published_at: '2024-01-01T11:00:00Z',
+    reading_time: 10,
+    category: {
+      name: 'Marketing',
+      slug: 'marketing',
+      color: '#ef4444'
+    },
+    tags: [
+      { name: 'SEO', slug: 'seo' },
+      { name: 'Marketing', slug: 'marketing' },
+      { name: 'Web Development', slug: 'web-development' }
+    ]
+  },
+  {
+    id: '5',
+    title: 'Performance Optimization Techniques',
+    slug: 'performance-optimization-techniques',
+    excerpt: 'Discover proven techniques to improve your website\'s loading speed and user experience.',
+    featured_image: '/images/performance.svg',
+    featured_image_alt: 'Performance optimization',
+    published_at: '2023-12-28T16:45:00Z',
+    reading_time: 15,
+    category: {
+      name: 'Performance',
+      slug: 'performance',
+      color: '#06b6d4'
+    },
+    tags: [
+      { name: 'Performance', slug: 'performance' },
+      { name: 'Optimization', slug: 'optimization' },
+      { name: 'Web Development', slug: 'web-development' }
+    ]
+  },
+  {
+    id: '6',
+    title: 'The Art of Responsive Design',
+    slug: 'art-of-responsive-design',
+    excerpt: 'Master the principles of responsive design to create websites that work perfectly on all devices.',
+    featured_image: '/images/responsive.svg',
+    featured_image_alt: 'Responsive design concept',
+    published_at: '2023-12-25T13:20:00Z',
+    reading_time: 9,
+    category: {
+      name: 'Design',
+      slug: 'design',
+      color: '#f59e0b'
+    },
+    tags: [
+      { name: 'Responsive Design', slug: 'responsive-design' },
+      { name: 'CSS', slug: 'css' },
+      { name: 'Design', slug: 'design' }
+    ]
+  }
+];
+
+// Pagination
+const postsPerPage = 6;
+const currentPage = 1; // This would come from URL params in a real implementation
+const totalPages = Math.ceil(allPosts.length / postsPerPage);
+const startIndex = (currentPage - 1) * postsPerPage;
+const endIndex = startIndex + postsPerPage;
+const posts = allPosts.slice(startIndex, endIndex);
+---
+
+<Layout 
+  title="Blog" 
+  description="Explore our latest articles on web development, technology, and design. Stay updated with the latest trends and best practices."
+>
+  <Header />
+  
+  <!-- Page Header -->
+  <section class="bg-dark-900 border-b border-dark-800 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h1 class="text-4xl font-bold text-white mb-4">Blog</h1>
+        <p class="text-xl text-dark-300 max-w-2xl mx-auto">
+          Explore our latest articles on web development, technology, and design. 
+          Stay updated with the latest trends and best practices.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Posts Grid -->
+  <section class="py-16 bg-dark-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {posts.map(post => (
+          <BlogCard post={post} />
+        ))}
+      </div>
+
+      <!-- Pagination -->
+      {totalPages > 1 && (
+        <div class="flex justify-center mt-12">
+          <nav class="flex items-center space-x-2">
+            {currentPage > 1 && (
+              <a
+                href={`/blog?page=${currentPage - 1}`}
+                class="px-4 py-2 bg-dark-800 hover:bg-dark-700 text-white rounded-lg transition-colors duration-200"
+              >
+                Previous
+              </a>
+            )}
+            
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
+              <a
+                href={`/blog?page=${page}`}
+                class={`px-4 py-2 rounded-lg transition-colors duration-200 ${
+                  page === currentPage
+                    ? 'bg-primary-600 text-white'
+                    : 'bg-dark-800 hover:bg-dark-700 text-white'
+                }`}
+              >
+                {page}
+              </a>
+            ))}
+            
+            {currentPage < totalPages && (
+              <a
+                href={`/blog?page=${currentPage + 1}`}
+                class="px-4 py-2 bg-dark-800 hover:bg-dark-700 text-white rounded-lg transition-colors duration-200"
+              >
+                Next
+              </a>
+            )}
+          </nav>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <Footer />
+</Layout>

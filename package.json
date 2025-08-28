@@ -1,0 +1,50 @@
+{
+  "name": "astro-blog-platform",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "A modern, SEO-optimized blog platform built with Astro, featuring a sleek dark design with purple undertones and a comprehensive admin dashboard.",
+  "keywords": [
+    "astro",
+    "blog",
+    "cms",
+    "seo",
+    "tailwind",
+    "dark-theme",
+    "newsletter",
+    "pocketbase"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^2.1.1",
+    "@astrojs/rss": "^4.0.4",
+    "@astrojs/sitemap": "^3.0.5",
+    "@astrojs/tailwind": "^5.1.0",
+    "@tailwindcss/typography": "^0.5.10",
+    "astro": "^5.13.4",
+    "pocketbase": "^0.22.6"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.5",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/astro-blog-platform.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/astro-blog-platform/issues"
+  },
+  "homepage": "https://github.com/yourusername/astro-blog-platform#readme"
+}

@@ -1,0 +1,116 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import BlogCard from '../../components/BlogCard.astro';
+
+export async function getStaticPaths() {
+  // Mock data for demonstration - replace with actual data from Pocketbase
+  const categories = [
+    {
+      name: 'Web Development',
+      slug: 'web-development',
+      description: 'Articles about web development, frameworks, and programming.',
+      color: '#a855f7'
+    },
+    {
+      name: 'Technology',
+      slug: 'technology',
+      description: 'Latest trends and insights in technology.',
+      color: '#10b981'
+    },
+    {
+      name: 'Design',
+      slug: 'design',
+      description: 'Design principles, UI/UX, and visual design.',
+      color: '#f59e0b'
+    },
+    {
+      name: 'Marketing',
+      slug: 'marketing',
+      description: 'Digital marketing strategies and SEO.',
+      color: '#ef4444'
+    },
+    {
+      name: 'Performance',
+      slug: 'performance',
+      description: 'Website performance optimization techniques.',
+      color: '#06b6d4'
+    }
+  ];
+
+  return categories.map(category => ({
+    params: { slug: category.slug },
+    props: { category }
+  }));
+}
+
+const { category } = Astro.props;
+
+// Mock posts for this category - replace with actual data from Pocketbase
+const categoryPosts = [
+  {
+    id: '1',
+    title: 'Getting Started with Astro: A Modern Web Framework',
+    slug: 'getting-started-with-astro',
+    excerpt: 'Learn how to build fast, modern websites with Astro. This comprehensive guide covers everything from installation to deployment.',
+    featured_image: '/images/astro-hero.svg',
+    featured_image_alt: 'Astro framework logo and code',
+    published_at: '2024-01-15T10:00:00Z',
+    reading_time: 8,
+    category: {
+      name: 'Web Development',
+      slug: 'web-development',
+      color: '#a855f7'
+    },
+    tags: [
+      { name: 'Astro', slug: 'astro' },
+      { name: 'JavaScript', slug: 'javascript' },
+      { name: 'Web Development', slug: 'web-development' }
+    ]
+  }
+];
+---
+
+<Layout 
+  title={`${category.name} - Blog Posts`}
+  description={`Browse all blog posts in the ${category.name} category. ${category.description}`}
+>
+  <Header />
+  
+  <!-- Page Header -->
+  <section class="bg-dark-900 border-b border-dark-800 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <div class="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium mb-4"
+             style={`background-color: ${category.color}20; color: ${category.color}`}>
+          {category.name}
+        </div>
+        <h1 class="text-4xl font-bold text-white mb-4">{category.name}</h1>
+        <p class="text-xl text-dark-300 max-w-2xl mx-auto">
+          {category.description}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Posts Grid -->
+  <section class="py-16 bg-dark-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {categoryPosts.length > 0 ? (
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {categoryPosts.map(post => (
+            <BlogCard post={post} />
+          ))}
+        </div>
+      ) : (
+        <div class="text-center py-12">
+          <h3 class="text-xl font-semibold text-white mb-2">No posts found</h3>
+          <p class="text-dark-300">No posts have been published in this category yet.</p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <Footer />
+</Layout>
